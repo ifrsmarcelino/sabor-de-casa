@@ -1,6 +1,7 @@
 package br.edu.ifrs.sabordecasa.model;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 
 import jakarta.persistence.Column;
@@ -13,6 +14,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+
+import br.edu.ifrs.sabordecasa.exception.RegraNegocioException;
 
 @Entity
 @Table(name = "vendas")
@@ -105,5 +108,31 @@ public class Venda {
 
     public void setPago(boolean pago) {
         this.pago = pago;
+    }
+
+    public void calcularValores() {
+        if (quantidade == null || quantidade <= 0) {
+            throw new RegraNegocioException("A quantidade deve ser maior que zero");
+        }
+
+        if (valorUnitario != null && valorUnitario.signum() < 0) {
+            throw new RegraNegocioException("O valor unitário não pode ser negativo");
+        }
+
+        if (valorTotal != null && valorTotal.signum() < 0) {
+            throw new RegraNegocioException("O valor total não pode ser negativo");
+        }
+
+        BigDecimal qtd = BigDecimal.valueOf(quantidade);
+
+        if (valorTotal != null) {
+            valorTotal = valorTotal.setScale(2, RoundingMode.HALF_UP);
+            valorUnitario = valorTotal.divide(qtd, 2, RoundingMode.HALF_UP);
+        } else if (valorUnitario != null) {
+            valorUnitario = valorUnitario.setScale(2, RoundingMode.HALF_UP);
+            valorTotal = valorUnitario.multiply(qtd).setScale(2, RoundingMode.HALF_UP);
+        } else {
+            throw new RegraNegocioException("Informe o valor unitário ou o valor total");
+        }
     }
 }
