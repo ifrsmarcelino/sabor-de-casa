@@ -1,6 +1,7 @@
 package br.edu.ifrs.sabordecasa.model;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 
 import jakarta.persistence.Column;
@@ -11,6 +12,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+
+import br.edu.ifrs.sabordecasa.exception.RegraNegocioException;
 
 @Entity
 @Table(name = "custos")
@@ -27,7 +30,8 @@ public class Custo {
     @Column(name = "data_compra")
     private LocalDate dataCompra;
 
-    private String unidade;
+    @Enumerated(EnumType.STRING)
+    private Unidade unidade;
 
     @Column(name = "local_compra")
     private String localCompra;
@@ -74,11 +78,11 @@ public class Custo {
         this.dataCompra = dataCompra;
     }
 
-    public String getUnidade() {
+    public Unidade getUnidade() {
         return unidade;
     }
 
-    public void setUnidade(String unidade) {
+    public void setUnidade(Unidade unidade) {
         this.unidade = unidade;
     }
 
@@ -112,5 +116,35 @@ public class Custo {
 
     public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
+    }
+
+    public void calcularValores() {
+        if (quantidade == null || quantidade.signum() <= 0) {
+            throw new RegraNegocioException("A quantidade deve ser maior que zero");
+        }
+
+        if (unidade == null) {
+            throw new RegraNegocioException("A unidade é obrigatória");
+        }
+
+        if (valorUnitario != null && valorUnitario.signum() < 0) {
+            throw new RegraNegocioException("O valor unitário não pode ser negativo");
+        }
+
+        if (valorTotal != null && valorTotal.signum() < 0) {
+            throw new RegraNegocioException("O valor total não pode ser negativo");
+        }
+
+        BigDecimal quantidadeBase = quantidade.multiply(unidade.getFator());
+
+        if (valorTotal != null) {
+            valorTotal = valorTotal.setScale(2, RoundingMode.HALF_UP);
+            valorUnitario = valorTotal.divide(quantidadeBase, 2, RoundingMode.HALF_UP);
+        } else if (valorUnitario != null) {
+            valorUnitario = valorUnitario.setScale(2, RoundingMode.HALF_UP);
+            valorTotal = valorUnitario.multiply(quantidadeBase).setScale(2, RoundingMode.HALF_UP);
+        } else {
+            throw new RegraNegocioException("Informe o valor unitário ou o valor total");
+        }
     }
 }
