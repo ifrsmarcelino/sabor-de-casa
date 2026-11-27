@@ -17,3 +17,11 @@ services:
     depends_on:
       - postgres
     restart: on-failure
+
+  web:
+    build: ./frontend
+    container_name: sabor-de-casa-web
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
