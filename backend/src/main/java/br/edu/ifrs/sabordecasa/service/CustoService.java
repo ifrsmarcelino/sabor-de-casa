@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import br.edu.ifrs.sabordecasa.exception.CodigoErro;
 import br.edu.ifrs.sabordecasa.exception.NaoEncontradoException;
 import br.edu.ifrs.sabordecasa.exception.RegraNegocioException;
 import br.edu.ifrs.sabordecasa.model.Custo;
@@ -25,7 +26,7 @@ public class CustoService {
 
     public Custo buscar(Long id) {
         return custoRepository.findById(id)
-                .orElseThrow(() -> new NaoEncontradoException("Custo não encontrado"));
+                .orElseThrow(() -> new NaoEncontradoException(CodigoErro.COST_NOT_FOUND));
     }
 
     public Custo cadastrar(Custo custo) {
@@ -48,15 +49,15 @@ public class CustoService {
 
     private void validar(Custo custo) {
         if (custo.getProduto() == null || custo.getProduto().isBlank()) {
-            throw new RegraNegocioException("O produto é obrigatório");
+            throw new RegraNegocioException(CodigoErro.COST_PRODUCT_REQUIRED);
         }
 
         if (custo.getLocalCompra() == null || custo.getLocalCompra().isBlank()) {
-            throw new RegraNegocioException("O local da compra é obrigatório");
+            throw new RegraNegocioException(CodigoErro.COST_PURCHASE_PLACE_REQUIRED);
         }
 
         if (custo.getCategoria() == null) {
-            throw new RegraNegocioException("A categoria é obrigatória");
+            throw new RegraNegocioException(CodigoErro.COST_CATEGORY_REQUIRED);
         }
 
         custo.setProduto(custo.getProduto().trim());

@@ -15,6 +15,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+import br.edu.ifrs.sabordecasa.exception.CodigoErro;
 import br.edu.ifrs.sabordecasa.exception.RegraNegocioException;
 
 @Entity
@@ -112,15 +113,15 @@ public class Venda {
 
     public void calcularValores() {
         if (quantidade == null || quantidade <= 0) {
-            throw new RegraNegocioException("A quantidade deve ser maior que zero");
+            throw new RegraNegocioException(CodigoErro.QUANTITY_NOT_POSITIVE);
         }
 
         if (valorUnitario != null && valorUnitario.signum() < 0) {
-            throw new RegraNegocioException("O valor unitário não pode ser negativo");
+            throw new RegraNegocioException(CodigoErro.UNIT_PRICE_NEGATIVE);
         }
 
         if (valorTotal != null && valorTotal.signum() < 0) {
-            throw new RegraNegocioException("O valor total não pode ser negativo");
+            throw new RegraNegocioException(CodigoErro.TOTAL_PRICE_NEGATIVE);
         }
 
         BigDecimal qtd = BigDecimal.valueOf(quantidade);
@@ -132,7 +133,7 @@ public class Venda {
             valorUnitario = valorUnitario.setScale(2, RoundingMode.HALF_UP);
             valorTotal = valorUnitario.multiply(qtd).setScale(2, RoundingMode.HALF_UP);
         } else {
-            throw new RegraNegocioException("Informe o valor unitário ou o valor total");
+            throw new RegraNegocioException(CodigoErro.PRICE_REQUIRED);
         }
     }
 }

@@ -1,4 +1,4 @@
 package br.edu.ifrs.sabordecasa.exception;
 
-public record Erro(String mensagem) {
+public record Erro(CodigoErro codigo) {
 }

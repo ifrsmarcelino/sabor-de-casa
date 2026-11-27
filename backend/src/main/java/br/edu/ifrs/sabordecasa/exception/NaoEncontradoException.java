@@ -2,7 +2,14 @@ package br.edu.ifrs.sabordecasa.exception;
 
 public class NaoEncontradoException extends RuntimeException {
 
-    public NaoEncontradoException(String mensagem) {
-        super(mensagem);
+    private final CodigoErro codigo;
+
+    public NaoEncontradoException(CodigoErro codigo) {
+        super(codigo.name());
+        this.codigo = codigo;
+    }
+
+    public CodigoErro getCodigo() {
+        return codigo;
     }
 }

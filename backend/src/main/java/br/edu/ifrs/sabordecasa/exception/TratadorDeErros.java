@@ -14,13 +14,13 @@ public class TratadorDeErros {
     @ExceptionHandler(RegraNegocioException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Erro regraNegocio(RegraNegocioException e) {
-        return new Erro(e.getMessage());
+        return new Erro(e.getCodigo());
     }
 
     @ExceptionHandler(NaoEncontradoException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public Erro naoEncontrado(NaoEncontradoException e) {
-        return new Erro(e.getMessage());
+        return new Erro(e.getCodigo());
     }
 
     @ExceptionHandler({
@@ -30,6 +30,6 @@ public class TratadorDeErros {
     })
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Erro dadosInvalidos(Exception e) {
-        return new Erro("Dados inválidos na requisição");
+        return new Erro(CodigoErro.INVALID_REQUEST);
     }
 }

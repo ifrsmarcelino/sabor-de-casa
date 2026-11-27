@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import br.edu.ifrs.sabordecasa.exception.CodigoErro;
 import br.edu.ifrs.sabordecasa.exception.NaoEncontradoException;
 import br.edu.ifrs.sabordecasa.exception.RegraNegocioException;
 import br.edu.ifrs.sabordecasa.model.Cliente;
@@ -27,7 +28,7 @@ public class ClienteService {
 
     public Cliente buscar(Long id) {
         return clienteRepository.findById(id)
-                .orElseThrow(() -> new NaoEncontradoException("Cliente não encontrado"));
+                .orElseThrow(() -> new NaoEncontradoException(CodigoErro.CUSTOMER_NOT_FOUND));
     }
 
     public Cliente cadastrar(Cliente cliente) {
@@ -47,7 +48,7 @@ public class ClienteService {
         buscar(id);
 
         if (vendaRepository.existsByClienteId(id)) {
-            throw new RegraNegocioException("Cliente possui vendas e não pode ser excluído");
+            throw new RegraNegocioException(CodigoErro.CUSTOMER_HAS_SALES);
         }
 
         clienteRepository.deleteById(id);
@@ -55,7 +56,7 @@ public class ClienteService {
 
     private void validar(Cliente cliente) {
         if (cliente.getNome() == null || cliente.getNome().isBlank()) {
-            throw new RegraNegocioException("O nome é obrigatório");
+            throw new RegraNegocioException(CodigoErro.CUSTOMER_NAME_REQUIRED);
         }
 
         cliente.setNome(cliente.getNome().trim());
@@ -63,7 +64,7 @@ public class ClienteService {
         String telefone = cliente.getTelefone() == null ? "" : cliente.getTelefone().replaceAll("\\D", "");
 
         if (telefone.length() < 10 || telefone.length() > 11) {
-            throw new RegraNegocioException("Telefone inválido: informe DDD + número (10 ou 11 dígitos)");
+            throw new RegraNegocioException(CodigoErro.CUSTOMER_PHONE_INVALID);
         }
 
         cliente.setTelefone(telefone);

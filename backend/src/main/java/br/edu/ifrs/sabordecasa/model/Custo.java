@@ -13,6 +13,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import br.edu.ifrs.sabordecasa.exception.CodigoErro;
 import br.edu.ifrs.sabordecasa.exception.RegraNegocioException;
 
 @Entity
@@ -120,19 +121,19 @@ public class Custo {
 
     public void calcularValores() {
         if (quantidade == null || quantidade.signum() <= 0) {
-            throw new RegraNegocioException("A quantidade deve ser maior que zero");
+            throw new RegraNegocioException(CodigoErro.QUANTITY_NOT_POSITIVE);
         }
 
         if (unidade == null) {
-            throw new RegraNegocioException("A unidade é obrigatória");
+            throw new RegraNegocioException(CodigoErro.COST_UNIT_REQUIRED);
         }
 
         if (valorUnitario != null && valorUnitario.signum() < 0) {
-            throw new RegraNegocioException("O valor unitário não pode ser negativo");
+            throw new RegraNegocioException(CodigoErro.UNIT_PRICE_NEGATIVE);
         }
 
         if (valorTotal != null && valorTotal.signum() < 0) {
-            throw new RegraNegocioException("O valor total não pode ser negativo");
+            throw new RegraNegocioException(CodigoErro.TOTAL_PRICE_NEGATIVE);
         }
 
         BigDecimal quantidadeBase = quantidade.multiply(unidade.getFator());
@@ -144,7 +145,7 @@ public class Custo {
             valorUnitario = valorUnitario.setScale(2, RoundingMode.HALF_UP);
             valorTotal = valorUnitario.multiply(quantidadeBase).setScale(2, RoundingMode.HALF_UP);
         } else {
-            throw new RegraNegocioException("Informe o valor unitário ou o valor total");
+            throw new RegraNegocioException(CodigoErro.PRICE_REQUIRED);
         }
     }
 }

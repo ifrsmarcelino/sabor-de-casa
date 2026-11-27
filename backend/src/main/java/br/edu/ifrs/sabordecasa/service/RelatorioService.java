@@ -16,6 +16,7 @@ import br.edu.ifrs.sabordecasa.dto.ResumoPeriodo;
 import br.edu.ifrs.sabordecasa.dto.TotalPorCategoria;
 import br.edu.ifrs.sabordecasa.dto.TotalPorCliente;
 import br.edu.ifrs.sabordecasa.dto.TotalPorProduto;
+import br.edu.ifrs.sabordecasa.exception.CodigoErro;
 import br.edu.ifrs.sabordecasa.exception.RegraNegocioException;
 import br.edu.ifrs.sabordecasa.model.Custo;
 import br.edu.ifrs.sabordecasa.model.Venda;
@@ -94,7 +95,7 @@ public class RelatorioService {
 
     private void validarPeriodo(LocalDate inicio, LocalDate fim) {
         if (inicio.isAfter(fim)) {
-            throw new RegraNegocioException("A data inicial deve ser anterior ou igual à data final");
+            throw new RegraNegocioException(CodigoErro.INVALID_PERIOD);
         }
     }
 
