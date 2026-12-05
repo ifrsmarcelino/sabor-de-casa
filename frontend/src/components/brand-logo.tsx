@@ -27,7 +27,7 @@ function BrandLogo() {
         <div className="font-brand text-2xl leading-none whitespace-nowrap text-gold-400 italic">
           Sabor de Casa
         </div>
-        <div className="mt-1.5 text-[9px] tracking-[0.23em] text-[#ac98bd] uppercase">
+        <div className="mt-1.5 text-2xs tracking-[0.12em] whitespace-nowrap text-[#ac98bd] uppercase">
           Gestão artesanal
         </div>
       </div>

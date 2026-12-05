@@ -13,7 +13,7 @@ function TableToolbar({ className, ...props }: React.ComponentProps<"div">) {
 function TableCardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      className={cn("flex items-center justify-between gap-3 border-t px-5 py-4 text-[11px] text-muted-foreground", className)}
+      className={cn("flex items-center justify-between gap-3 border-t px-5 py-4 text-xs text-muted-foreground", className)}
       {...props}
     />
   )

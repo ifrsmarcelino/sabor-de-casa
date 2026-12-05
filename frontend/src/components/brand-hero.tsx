@@ -12,12 +12,12 @@ function BrandHero({ eyebrow, title, description, children }: BrandHeroProps) {
       <span aria-hidden="true" className="absolute right-[5%] size-56 rounded-full border border-white/8" />
       <div className="relative">
         {eyebrow && (
-          <div className="mb-2 text-[10px] font-extrabold tracking-[0.14em] text-[#e4b879] uppercase">
+          <div className="mb-2 text-2xs font-extrabold tracking-[0.14em] text-[#e4b879] uppercase">
             {eyebrow}
           </div>
         )}
         <h2 className="mb-2 font-brand text-2xl leading-snug text-[#fff7ed] italic md:text-3xl">{title}</h2>
-        {description && <p className="max-w-lg text-xs text-[#d4c1db]">{description}</p>}
+        {description && <p className="max-w-lg text-sm text-[#d4c1db]">{description}</p>}
       </div>
       {children && <div className="relative hidden md:block">{children}</div>}
     </section>

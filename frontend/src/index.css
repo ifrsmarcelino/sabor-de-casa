@@ -21,6 +21,23 @@
     --color-gold-100: #fff1d9;
     --color-cream: #fdfbf8;
 
+    --text-2xs: 0.875rem;
+    --text-2xs--line-height: 1.25rem;
+    --text-xs: 0.9375rem;
+    --text-xs--line-height: 1.375rem;
+    --text-sm: 1.0625rem;
+    --text-sm--line-height: 1.625rem;
+    --text-base: 1.125rem;
+    --text-base--line-height: 1.75rem;
+    --text-lg: 1.25rem;
+    --text-lg--line-height: 1.875rem;
+    --text-xl: 1.375rem;
+    --text-xl--line-height: 2rem;
+    --text-2xl: 1.625rem;
+    --text-2xl--line-height: 2.125rem;
+    --text-3xl: 2rem;
+    --text-3xl--line-height: 2.5rem;
+
     --font-brand: Georgia, "Times New Roman", serif;
     --shadow-soft: 0 10px 35px rgb(40 22 56 / 0.042);
 }
@@ -102,7 +119,7 @@
     --input: #e7e1ed;
     --ring: #ab92c3;
     --chart-1: var(--color-purple-600);
-    --chart-2: var(--color-gold-500);
+    --chart-2: var(--color-gold-600);
     --chart-3: #268469;
     --chart-4: var(--color-purple-500);
     --chart-5: var(--color-plum-800);
@@ -144,8 +161,8 @@
     --border: #3a2a47;
     --input: #45335a;
     --ring: #8f72ad;
-    --chart-1: #b79ad6;
-    --chart-2: var(--color-gold-500);
+    --chart-1: var(--color-purple-500);
+    --chart-2: var(--color-gold-600);
     --chart-3: #4fbf98;
     --chart-4: var(--color-purple-500);
     --chart-5: #eee8f5;
@@ -165,6 +182,11 @@
   }
   html {
     @apply font-sans;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="combobox"]:not([data-disabled]) {
+    cursor: pointer;
   }
   body {
     @apply bg-background text-sm text-foreground antialiased;

@@ -30,7 +30,10 @@ export const vendaRequestSchema = z
     valorUnitario: z.number(mensagensDeErro.UNIT_PRICE_INVALID).nonnegative(mensagensDeErro.UNIT_PRICE_NEGATIVE).optional(),
     valorTotal: z.number(mensagensDeErro.TOTAL_PRICE_INVALID).nonnegative(mensagensDeErro.TOTAL_PRICE_NEGATIVE).optional(),
   })
-  .refine((venda) => venda.valorUnitario !== undefined || venda.valorTotal !== undefined, mensagensDeErro.PRICE_REQUIRED)
+  .refine((venda) => venda.valorUnitario !== undefined || venda.valorTotal !== undefined, {
+    error: mensagensDeErro.PRICE_REQUIRED,
+    path: ["valorTotal"],
+  })
 
 export type VendaRequest = z.infer<typeof vendaRequestSchema>
 

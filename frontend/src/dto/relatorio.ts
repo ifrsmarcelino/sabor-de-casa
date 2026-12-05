@@ -9,7 +9,10 @@ export const periodoSchema = z
     inicio: z.iso.date(mensagensDeErro.PERIOD_START_DATE_INVALID),
     fim: z.iso.date(mensagensDeErro.PERIOD_END_DATE_INVALID),
   })
-  .refine((periodo) => periodo.inicio <= periodo.fim, mensagensDeErro.INVALID_PERIOD)
+  .refine((periodo) => periodo.inicio <= periodo.fim, {
+    error: mensagensDeErro.INVALID_PERIOD,
+    path: ["fim"],
+  })
 
 export type Periodo = z.infer<typeof periodoSchema>
 

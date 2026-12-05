@@ -49,7 +49,10 @@ export const custoRequestSchema = z
     valorTotal: z.number(mensagensDeErro.TOTAL_PRICE_INVALID).nonnegative(mensagensDeErro.TOTAL_PRICE_NEGATIVE).optional(),
     categoria: categoriaSchema,
   })
-  .refine((custo) => custo.valorUnitario !== undefined || custo.valorTotal !== undefined, mensagensDeErro.PRICE_REQUIRED)
+  .refine((custo) => custo.valorUnitario !== undefined || custo.valorTotal !== undefined, {
+    error: mensagensDeErro.PRICE_REQUIRED,
+    path: ["valorTotal"],
+  })
 
 export type CustoRequest = z.infer<typeof custoRequestSchema>
 
